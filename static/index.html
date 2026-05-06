@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belize Holidays API</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🇧🇿 Belize Holidays API</h1>
+        
+        <div class="api-info">
+            <h2>Test the Endpoints</h2>
+            <div class="button-group">
+                <button onclick="testEndpoint('/api/holidays/current-month')">1. Current Month Holidays</button>
+                <button onclick="testEndpoint('/api/holidays/year/2026/occasions')">2. All Occasions (2026)</button>
+                <button onclick="testEndpoint('/api/holidays/year/2026/dates')">3. All Dates (2026)</button>
+                <button onclick="testEndpoint('/api/holidays/year/2026/days')">4. All Days (2026)</button>
+                <button onclick="testEndpoint('/api/holidays/is-holiday')">5. Is Today a Holiday?</button>
+                <button onclick="testEndpoint('/api/holidays/next-holiday')">6. Next Holiday</button>
+                <button onclick="testEndpoint('/api/holidays/this-month')">7. This Month's Holidays</button>
+                <button onclick="testEndpoint('/api/holidays/next-month')">8. Next Month's Holidays</button>
+                <button onclick="testEndpoint('/api/holidays/year/2026')">9. All 2026 Holidays</button>
+            </div>
+        </div>
+        
+        <div class="response-container">
+            <h3>Response:</h3>
+            <pre id="response">Click a button to see the API response...</pre>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://localhost:8080';
+        
+        async function testEndpoint(endpoint) {
+            const responseEl = document.getElementById('response');
+            responseEl.textContent = 'Loading...';
+            
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`);
+                const data = await response.json();
+                responseEl.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                responseEl.textContent = `Error: ${error.message}\n\nMake sure the API server is running on ${API_BASE}`;
+            }
+        }
+        
+        // Load current month holidays on page load
+        testEndpoint('/api/holidays/current-month');
+    </script>
+</body>
+</html>
