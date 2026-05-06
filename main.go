@@ -14,8 +14,8 @@ import (
 var db *sql.DB
 
 func main() {
-    // PostgreSQL connection string
-    connStr := "postgres://postgres:postgres@db:5432/belize_holidays?sslmode=disable"
+    // PostgreSQL connection string - changed to student_event_tracker
+    connStr := "postgres://postgres:postgres@db:5432/student_event_tracker?sslmode=disable"
     
     var err error
     db, err = sql.Open("postgres", connStr)
